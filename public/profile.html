@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Profile</title></head>
+  <body>
+    <h2>User Profile</h2>
+    <div id="info"></div>
+    <a href="/logout">Logout</a>
+
+    <script>
+      fetch('/profile-data')
+        .then(res => res.json())
+        .then(user => {
+          document.getElementById('info').innerHTML = `
+            <p><b>Name:</b> ${user.name}</p>
+            <p><b>Email:</b> ${user.email}</p>
+          `;
+        })
+        .catch(() => {
+          document.body.innerHTML = '<p>Session expired. Please <a href="/login.html">login</a> again.</p>';
+        });
+    </script>
+  </body>
+</html>
